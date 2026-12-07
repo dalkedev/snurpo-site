@@ -57,6 +57,21 @@ const featureDescriptions = [
  [text('Edit the method, URL, headers or body, then replay. Every replay creates a new exchange, so you can compare it with the original.','Zmień metodę, URL, nagłówki albo body i ponów request. Każde ponowienie tworzy nową wymianę, którą porównasz z oryginałem.'),'https://github.com/dalkedev/snurpo/blob/main/docs/GETTING_STARTED.md',text('Explore replay','Poznaj ponawianie')],
  [text('Review the full command before copying. Bring captured headers and bodies to sh, bash or zsh without sending another request from the preview.','Sprawdź całą komendę przed skopiowaniem. Przenieś nagłówki i body do sh, bash lub zsh. Podgląd nie wysyła kolejnego requestu.'),'https://github.com/dalkedev/snurpo/blob/main/docs/GETTING_STARTED.md#copy-a-request-to-your-terminal',text('Read the cURL guide','Poznaj Copy as cURL')]
 ];
+// The poster carries its own captions; native controls appear once it plays.
+{
+  const video = $('#capture-demo video');
+  const play = $('#capture-demo .video-play');
+  if (video && play) {
+    video.controls = false;
+    play.hidden = false;
+    play.addEventListener('click', () => {
+      video.controls = true;
+      play.hidden = true;
+      video.play().catch(() => {});
+      video.focus();
+    });
+  }
+}
 const galleryButtons = all('[data-gallery]');
 const demo = $('#capture-demo');
 const screenshot = $('#capture-screenshot');
